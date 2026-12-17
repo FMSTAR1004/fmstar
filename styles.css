@@ -1126,3 +1126,5 @@ html.mu :is(#playerModalOverlay,#collegeModalOverlay,#colHoverTip,#bfColTip) *::
 @media (prefers-reduced-motion: reduce){
   #chatFab#chatFab img.muse-fab-main{animation:none!important}
 }
+/* ===== css/073-popup-layer-fix.css ===== */
+#rec-pane.pp-float #rec-subtabs,#rec-pane.pp-float #schedule-pane{display:none!important}
