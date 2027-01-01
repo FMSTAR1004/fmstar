@@ -1,0 +1,20 @@
+name: deploy-index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch index and commit
+        run: |
+          curl -fsSL "https://fmstar-04a262.gitlab.io/?v=20270101" -o index.html
+          wc -c index.html
+          grep -a -o "2027[.]01[.]01" index.html | head -1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "메인 v570 (2027.01.01)"
+          git push
